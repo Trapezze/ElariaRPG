@@ -8,6 +8,7 @@
 #include "Animation/AnimMontage.h"
 #include "Components/InputComponent.h"
 #include "Net/UnrealNetwork.h"
+#include "WeaponDataAsset.h"
 
 
 //”правление
@@ -124,6 +125,18 @@ void ACharacterBase::HandleDeath()
 
 void ACharacterBase::OnAutoDestroy()
 {
-    UE_LOG(LogElaria, Warning, TEXT("[Cleanup] Destroying %s after death timeout"), *GetName());
+    {
+        static_assert(TIsArrayOrRefOfType<decltype(L"[Cleanup] Destroying %s after death timeout"), TCHAR>::Value, "Formatting string must be a TCHAR array."); static_assert((ELogVerbosity::Warning & ELogVerbosity::VerbosityMask) < ELogVerbosity::NumVerbosity && ELogVerbosity::Warning > 0, "Verbosity must be constant and in range."); if ((ELogVerbosity::Warning & ELogVerbosity::VerbosityMask) <= ELogVerbosity::VeryVerbose && (ELogVerbosity::Warning & ELogVerbosity::VerbosityMask) <= FLogCategoryLogElaria::CompileTimeVerbosity) {
+            if (!LogElaria.IsSuppressed(ELogVerbosity::Warning)) {
+                auto UE_LOG_noinline_lambda = [](const auto& LCategoryName, const auto& LFormat, const auto&... UE_LOG_Args) __declspec(noinline) {
+                    static bool __LogPoint128; if (!__LogPoint128) {
+                        FLogTrace::OutputLogMessageSpec(&__LogPoint128, &LCategoryName, ELogVerbosity::Warning, "F:\\Unreal Engine\\ElariaRPG_UE427\\Source\\ElariaRPG\\Private\\CharacterBase.cpp", 128, LFormat); __LogPoint128 = true;
+                    } FLogTrace::OutputLogMessage(&__LogPoint128, UE_LOG_Args...); {
+                        FMsg::Logf_Internal(nullptr, 0, LCategoryName.GetCategoryName(), ELogVerbosity::Warning, LFormat, UE_LOG_Args...);
+                    }
+                }; UE_LOG_noinline_lambda(LogElaria, L"[Cleanup] Destroying %s after death timeout", *GetName());
+            }
+        }
+    };
     Destroy();
 }

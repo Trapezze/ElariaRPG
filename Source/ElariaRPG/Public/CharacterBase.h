@@ -3,10 +3,17 @@
 #include "GameFramework/Character.h"
 #include "CharacterBase.generated.h"
 
+class UCombatComponent;
+
+
+
 UCLASS()
 class ELARIARPG_API ACharacterBase : public ACharacter
 {
     GENERATED_BODY()
+
+private:
+
 
 public:
     ACharacterBase(const FObjectInitializer& ObhectInitializer);
@@ -52,6 +59,8 @@ protected:
 
     UFUNCTION(NetMulticast, Unreliable)
     void Multicast_PlayAttackMontage();
+
+
 
 public:
     virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent,

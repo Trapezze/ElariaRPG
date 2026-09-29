@@ -56,10 +56,10 @@ void UAttackTraceComponent::TickComponent(float DeltaTime, ELevelTick TickType, 
 	if (!bTracing || !Mesh) return;
 	
 	FVector CurrStart, CurrEnd;
-	RecordSockets(CurrStart, CurrStart);
+	RecordSockets(CurrStart, CurrEnd);
 
 	DoSweep(PrevStart, CurrStart);
-	DoSweep(PrevStart, CurrEnd);
+	DoSweep(PrevEnd, CurrEnd);
 	DoSweep(CurrStart, CurrEnd);
 
 #if WITH_EDITOR
