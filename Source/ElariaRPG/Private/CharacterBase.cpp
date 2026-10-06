@@ -1,5 +1,9 @@
 #include "CharacterBase.h"
 #include "ElariaRPG.h"
+
+#include "Combat/CombatComponent.h"
+
+
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/Controller.h"
@@ -54,6 +58,9 @@ ACharacterBase::ACharacterBase(const FObjectInitializer& ObhectInitializer)
 
     bReplicates = true;
     AttackTrace = CreateDefaultSubobject<UAttackTraceComponent>(TEXT("AttackTrace"));
+
+
+    CombatComponent = CreateDefaultSubobject<UCombatComponent>(TEXT("CombatComponent"));
 }
 
 ACharacterBase::ACharacterBase()

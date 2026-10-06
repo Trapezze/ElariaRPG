@@ -51,8 +51,6 @@ protected:
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combat")
 	UWeaponDataAsset* DefaultWeaponData;
 
-	UPROPERTY(Replicated, VisibleInstanceOnly, BlueprintReadOnly, Category = "Combat")
-	AWeaponBase* EquippedWeapon;
 
 	UPROPERTY()
 	UWeaponDataAsset* EquippedWeaponData;

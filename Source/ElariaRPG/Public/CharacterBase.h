@@ -3,6 +3,7 @@
 #include "GameFramework/Character.h"
 #include "CharacterBase.generated.h"
 
+
 class UCombatComponent;
 
 
@@ -59,6 +60,9 @@ protected:
 
     UFUNCTION(NetMulticast, Unreliable)
     void Multicast_PlayAttackMontage();
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Combat")
+    UCombatComponent* CombatComponent;
 
 
 
